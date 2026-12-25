@@ -18,7 +18,7 @@ The site is a static, zero-build project designed for GitHub Pages at
 .
 ├── index.html                  # Single-page portfolio
 ├── styles.css                  # Design system + responsive layout
-├── script.js                   # Menu, preview tabs, copy-email, scroll spy, reveals, parallax
+├── script.js                   # Menu, morphing pill nav, scroll spy, work carousel, copy actions, reveals
 ├── 404.html                    # Branded not-found page
 ├── favicon.svg                 # Site mark
 ├── robots.txt / sitemap.xml    # Crawler metadata
@@ -66,11 +66,9 @@ and JSON-LD URLs in `index.html`, and add `CNAME`.
 - Contact is limited to email (`arravpulkit@gmail.com`) and GitHub (`@ItzArrav`).
 - Icon sources are recorded in `assets/icons/icons-credits.json`.
 
-## Motion
+## Motion & interactions
 
-Scroll reveals, the hero entrance, the Zentriq pipeline pulse, Grim's waveform, the
-footer ticker and hover states are hand-written CSS and vanilla JS. Everything respects
-`prefers-reduced-motion`, and content stays visible when JavaScript is unavailable.
+A morphing floating pill navbar, architectural dashed dividers, an interactive Selected Work carousel (`Zentriq` / `Ashh-D` / `Portfolio Studio`) with inner `Zentriq` view switcher, 1-click copy buttons for email and `git clone` commands, scroll reveals, the Zentriq pipeline pulse and Grim's waveform are hand-written CSS and vanilla JS. Everything respects `prefers-reduced-motion`, and all slides remain visible when JavaScript is unavailable.
 
 ## Editing
 

@@ -2,7 +2,6 @@
   'use strict';
 
   const doc = document;
-  const root = doc.documentElement;
 
   /* ------------------------------------------------------------ mobile menu */
   const menuToggle = doc.querySelector('.menu-toggle');
@@ -28,8 +27,7 @@
     };
 
     menuToggle.addEventListener('click', () => {
-      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-      setMenu(!isOpen);
+      setMenu(menuToggle.getAttribute('aria-expanded') !== 'true');
     });
 
     mobileMenu.addEventListener('click', (event) => {
@@ -50,7 +48,6 @@
         if (!items.length) return;
         const first = items[0];
         const last = items[items.length - 1];
-
         if (event.shiftKey && doc.activeElement === first) {
           event.preventDefault();
           last.focus();
@@ -68,161 +65,194 @@
     });
   }
 
-  /* ------------------------------------------------------------ hero preview tabs */
-  const preview = doc.querySelector('[data-preview]');
-
-  if (preview) {
-    const tabs = Array.from(preview.querySelectorAll('[data-preview-tab]'));
-    const panels = Array.from(preview.querySelectorAll('[data-preview-panel]'));
-    const captions = Array.from(preview.querySelectorAll('[data-preview-caption]'));
-    const link = preview.querySelector('[data-preview-link]');
-    const linkLabels = { zentriq: 'Zentriq', grim: 'Grim' };
-
-    const selectTab = (name, moveFocus) => {
-      tabs.forEach((tab) => {
-        const selected = tab.dataset.previewTab === name;
-        tab.setAttribute('aria-selected', String(selected));
-        tab.tabIndex = selected ? 0 : -1;
-        if (selected && moveFocus) tab.focus();
-      });
-
-      panels.forEach((panel) => {
-        panel.hidden = panel.dataset.previewPanel !== name;
-      });
-
-      captions.forEach((caption) => {
-        caption.hidden = caption.dataset.previewCaption !== name;
-      });
-
-      if (link) {
-        link.setAttribute('href', '#' + name);
-        const label = linkLabels[name] || name;
-        for (const node of link.childNodes) {
-          if (node.nodeType === Node.TEXT_NODE && node.nodeValue.trim()) {
-            node.nodeValue = 'Explore ' + label + ' ';
-            break;
-          }
-        }
-      }
-    };
-
-    tabs.forEach((tab, index) => {
-      tab.addEventListener('click', () => selectTab(tab.dataset.previewTab, false));
-
-      tab.addEventListener('keydown', (event) => {
-        let next = index;
-        if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
-        else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
-        else if (event.key === 'Home') next = 0;
-        else if (event.key === 'End') next = tabs.length - 1;
-        else return;
-
-        event.preventDefault();
-        selectTab(tabs[next].dataset.previewTab, true);
-      });
-    });
-  }
-
-  /* ------------------------------------------------------------ copy email */
-  const copyButton = doc.querySelector('[data-copy-email]');
-  const copyStatus = doc.querySelector('[data-copy-status]');
-
-  if (copyButton) {
-    const email = copyButton.dataset.copyEmail;
-    const originalLabel = copyButton.textContent;
-    let resetTimer = null;
-
-    const legacyCopy = (text) => {
-      const field = doc.createElement('textarea');
-      field.value = text;
-      field.setAttribute('readonly', '');
-      field.style.position = 'fixed';
-      field.style.top = '-1000px';
-      field.style.opacity = '0';
-      doc.body.appendChild(field);
-      field.select();
-      let ok = false;
-      try { ok = doc.execCommand('copy'); } catch (error) { ok = false; }
-      field.remove();
-      return ok;
-    };
-
-    const announce = (message) => {
-      if (copyStatus) copyStatus.textContent = message;
-    };
-
-    copyButton.addEventListener('click', async () => {
-      let copied = false;
-
-      if (navigator.clipboard && window.isSecureContext) {
-        try {
-          await navigator.clipboard.writeText(email);
-          copied = true;
-        } catch (error) {
-          copied = legacyCopy(email);
-        }
-      } else {
-        copied = legacyCopy(email);
-      }
-
-      window.clearTimeout(resetTimer);
-      copyButton.classList.toggle('is-copied', copied);
-      copyButton.textContent = copied ? 'Copied' : 'Press Ctrl+C';
-      announce(copied ? 'Email address copied to clipboard.' : 'Could not copy automatically. The email address is ' + email + '.');
-
-      resetTimer = window.setTimeout(() => {
-        copyButton.classList.remove('is-copied');
-        copyButton.textContent = originalLabel;
-        announce('');
-      }, 2200);
-    });
-  }
-
-  /* ------------------------------------------------------------ nav scroll spy */
+  /* ------------------------------------------------------------ floating pill header, progress & scroll spy */
+  const header = doc.getElementById('site-header');
+  const progressBar = doc.querySelector('.scroll-progress');
   const navLinks = Array.from(doc.querySelectorAll('[data-nav-link]'));
-  const tracked = [
-    { id: 'zentriq', nav: 'work' },
-    { id: 'work', nav: 'work' },
-    { id: 'services', nav: 'services' },
-    { id: 'approach', nav: 'approach' },
-    { id: 'about', nav: 'about' },
-    { id: 'contact', nav: null }
-  ]
-    .map((item) => ({ ...item, el: doc.getElementById(item.id) }))
+  const tracked = ['about', 'expertise', 'experience', 'work', 'open-source', 'contact']
+    .map((id) => ({ id, el: doc.getElementById(id) }))
     .filter((item) => item.el);
 
-  if (navLinks.length && tracked.length) {
-    let ticking = false;
+  let scrollTicking = false;
 
-    const updateNav = () => {
-      ticking = false;
-      const marker = window.scrollY + Math.min(window.innerHeight * 0.42, 420);
+  const updateScroll = () => {
+    scrollTicking = false;
+    const y = window.scrollY || window.pageYOffset || 0;
+    const vh = window.innerHeight || 1;
+    const scrollable = doc.documentElement.scrollHeight - vh;
+
+    if (header) header.classList.toggle('is-scrolled', y > 24);
+
+    if (progressBar) {
+      const progress = scrollable > 0 ? Math.max(0, Math.min(1, y / scrollable)) : 0;
+      progressBar.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
+    }
+
+    if (navLinks.length && tracked.length) {
+      const marker = y + Math.min(vh * 0.36, 320);
       let current = null;
-
       tracked.forEach((item) => {
-        if (item.el.getBoundingClientRect().top + window.scrollY <= marker) {
-          current = item.nav;
-        }
+        if (item.el.getBoundingClientRect().top + y <= marker) current = item.id;
       });
-
       navLinks.forEach((link) => {
         const active = current !== null && link.dataset.navLink === current;
         link.classList.toggle('is-active', active);
         if (active) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
       });
+    }
+  };
+
+  const requestScroll = () => {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    window.requestAnimationFrame(updateScroll);
+  };
+
+  window.addEventListener('scroll', requestScroll, { passive: true });
+  window.addEventListener('resize', requestScroll);
+  updateScroll();
+
+  /* ------------------------------------------------------------ selected work carousel */
+  const carousel = doc.querySelector('[data-carousel]');
+  if (carousel) {
+    const tabs = Array.from(carousel.querySelectorAll('[data-slide-tab]'));
+    const panels = Array.from(carousel.querySelectorAll('[data-slide-panel]'));
+    const dots = Array.from(carousel.querySelectorAll('[data-slide-dot]'));
+    const prevBtn = carousel.querySelector('[data-carousel-prev]');
+    const nextBtn = carousel.querySelector('[data-carousel-next]');
+    const countEl = carousel.querySelector('[data-carousel-count]');
+    const total = panels.length;
+    let activeIdx = 0;
+
+    const showSlide = (idx, focusTab) => {
+      activeIdx = ((idx % total) + total) % total;
+
+      tabs.forEach((tab, i) => {
+        const sel = i === activeIdx;
+        tab.setAttribute('aria-selected', String(sel));
+        tab.tabIndex = sel ? 0 : -1;
+        if (sel && focusTab) tab.focus();
+      });
+
+      panels.forEach((panel, i) => {
+        panel.hidden = i !== activeIdx;
+      });
+
+      dots.forEach((dot, i) => {
+        const sel = i === activeIdx;
+        dot.classList.toggle('is-active', sel);
+        dot.setAttribute('aria-pressed', String(sel));
+      });
+
+      if (countEl) {
+        const cur = String(activeIdx + 1).padStart(2, '0');
+        const tot = String(total).padStart(2, '0');
+        countEl.textContent = cur + ' / ' + tot;
+      }
     };
 
-    const requestNavUpdate = () => {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(updateNav);
-    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => showSlide(i, false));
+      tab.addEventListener('keydown', (event) => {
+        let next = i;
+        if (event.key === 'ArrowRight') next = i + 1;
+        else if (event.key === 'ArrowLeft') next = i - 1;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = total - 1;
+        else return;
+        event.preventDefault();
+        showSlide(next, true);
+      });
+    });
 
-    window.addEventListener('scroll', requestNavUpdate, { passive: true });
-    window.addEventListener('resize', requestNavUpdate);
-    updateNav();
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => showSlide(i, false));
+    });
+
+    if (prevBtn) prevBtn.addEventListener('click', () => showSlide(activeIdx - 1, false));
+    if (nextBtn) nextBtn.addEventListener('click', () => showSlide(activeIdx + 1, false));
   }
+
+  /* ------------------------------------------------------------ Zentriq inner view switcher */
+  const zTabs = Array.from(doc.querySelectorAll('[data-zentriq-tab]'));
+  const zPanels = Array.from(doc.querySelectorAll('[data-zentriq-panel]'));
+  if (zTabs.length && zPanels.length) {
+    const selectZ = (name, focusTab) => {
+      zTabs.forEach((tab) => {
+        const sel = tab.dataset.zentriqTab === name;
+        tab.setAttribute('aria-selected', String(sel));
+        tab.tabIndex = sel ? 0 : -1;
+        if (sel && focusTab) tab.focus();
+      });
+      zPanels.forEach((panel) => {
+        panel.hidden = panel.dataset.zentriqPanel !== name;
+      });
+    };
+
+    zTabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => selectZ(tab.dataset.zentriqTab, false));
+      tab.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+        event.preventDefault();
+        const next = (i + (event.key === 'ArrowRight' ? 1 : -1) + zTabs.length) % zTabs.length;
+        selectZ(zTabs[next].dataset.zentriqTab, true);
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------ unified copy handler */
+  const copyButtons = Array.from(doc.querySelectorAll('[data-copy]'));
+  const copyStatus = doc.querySelector('[data-copy-status]');
+
+  const legacyCopy = (text) => {
+    const field = doc.createElement('textarea');
+    field.value = text;
+    field.setAttribute('readonly', '');
+    field.style.position = 'fixed';
+    field.style.top = '-1000px';
+    field.style.opacity = '0';
+    doc.body.appendChild(field);
+    field.select();
+    let ok = false;
+    try { ok = doc.execCommand('copy'); } catch (err) { ok = false; }
+    field.remove();
+    return ok;
+  };
+
+  copyButtons.forEach((btn) => {
+    const value = btn.dataset.copy;
+    const label = btn.dataset.copyLabel || 'Text';
+    const original = btn.textContent;
+    let resetTimer = null;
+
+    btn.addEventListener('click', async () => {
+      let ok = false;
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(value);
+          ok = true;
+        } catch (err) {
+          ok = legacyCopy(value);
+        }
+      } else {
+        ok = legacyCopy(value);
+      }
+
+      window.clearTimeout(resetTimer);
+      btn.classList.toggle('is-copied', ok);
+      btn.textContent = ok ? 'Copied' : 'Error';
+      if (copyStatus) {
+        copyStatus.textContent = ok ? label + ' copied to clipboard.' : 'Could not copy automatically: ' + value;
+      }
+
+      resetTimer = window.setTimeout(() => {
+        btn.classList.remove('is-copied');
+        btn.textContent = original;
+        if (copyStatus) copyStatus.textContent = '';
+      }, 2200);
+    });
+  });
 
   /* ------------------------------------------------------------ scroll reveals */
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -239,9 +269,9 @@
 
     groups.forEach((list) => {
       if (list.length < 2) return;
-      list.forEach((el, index) => {
+      list.forEach((el, i) => {
         if (!el.style.getPropertyValue('--reveal-delay')) {
-          el.style.setProperty('--reveal-delay', Math.min(index * 80, 420) + 'ms');
+          el.style.setProperty('--reveal-delay', Math.min(i * 60, 300) + 'ms');
         }
       });
     });
@@ -249,135 +279,15 @@
     if (reduceMotion.matches || !('IntersectionObserver' in window)) {
       revealEls.forEach((el) => el.classList.add('is-revealed'));
     } else {
-      const revealObserver = new IntersectionObserver((entries) => {
+      const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           entry.target.classList.add('is-revealed');
-          revealObserver.unobserve(entry.target);
+          observer.unobserve(entry.target);
         });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
 
-      revealEls.forEach((el) => revealObserver.observe(el));
+      revealEls.forEach((el) => observer.observe(el));
     }
-  }
-
-  /* ------------------------------------------------------------ footer ticker */
-  const ticker = doc.querySelector('[data-ticker]');
-
-  if (ticker) {
-    if (reduceMotion.matches || !('IntersectionObserver' in window)) {
-      ticker.classList.add('is-running');
-    } else {
-      const tickerObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          ticker.classList.toggle('is-running', entry.isIntersecting);
-        });
-      }, { rootMargin: '80px 0px 80px 0px', threshold: 0.05 });
-
-      tickerObserver.observe(ticker);
-    }
-  }
-
-  /* ------------------------------------------------------------ header, progress, parallax */
-  const header = doc.getElementById('site-header');
-  const progressBar = doc.querySelector('.scroll-progress');
-  const orbit = doc.querySelector('[data-orbit]');
-  const footerEl = doc.getElementById('contact');
-  const parallaxEls = Array.from(doc.querySelectorAll('[data-parallax]'));
-  let scrollTicking = false;
-
-  const updateScrollEffects = () => {
-    scrollTicking = false;
-    const y = window.scrollY || window.pageYOffset || 0;
-    const vh = window.innerHeight || 1;
-
-    // read phase
-    const allowParallax = !reduceMotion.matches && (window.innerWidth || doc.documentElement.clientWidth) >= 900;
-    const parallaxValues = parallaxEls.map((el) => {
-      if (!allowParallax) return [el, null];
-      const amount = parseFloat(el.dataset.parallax) || 0;
-      const rect = el.getBoundingClientRect();
-      const viewportCenter = vh / 2;
-      const elementCenter = rect.top + rect.height / 2;
-      const ratio = (elementCenter - viewportCenter) / (viewportCenter + rect.height / 2);
-      const clamped = Math.max(-1, Math.min(1, ratio));
-      return [el, (-clamped * amount).toFixed(2) + 'px'];
-    });
-    const footerTop = footerEl ? footerEl.getBoundingClientRect().top : Infinity;
-
-    // write phase
-    parallaxValues.forEach(([el, value]) => {
-      if (value === null) el.style.removeProperty('--parallax-y');
-      else el.style.setProperty('--parallax-y', value);
-    });
-
-    if (header) header.classList.toggle('is-scrolled', y > 12);
-    if (orbit) orbit.classList.toggle('is-visible', y > vh * 0.9 && footerTop > vh * 0.45);
-
-    if (progressBar) {
-      const scrollable = doc.documentElement.scrollHeight - vh;
-      const progress = scrollable > 0 ? Math.max(0, Math.min(1, y / scrollable)) : 0;
-      progressBar.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
-    }
-  };
-
-  const requestScrollEffects = () => {
-    if (scrollTicking) return;
-    scrollTicking = true;
-    window.requestAnimationFrame(updateScrollEffects);
-  };
-
-  window.addEventListener('scroll', requestScrollEffects, { passive: true });
-  window.addEventListener('resize', requestScrollEffects);
-  updateScrollEffects();
-
-  /* ------------------------------------------------------------ hero preview tilt */
-  const heroPreview = doc.querySelector('.hero-preview');
-  const heroStage = heroPreview ? heroPreview.closest('.hero__stage') : null;
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-
-  if (heroPreview && heroStage && finePointer.matches && !reduceMotion.matches) {
-    let targetX = 0;
-    let targetY = 0;
-    let currentX = 0;
-    let currentY = 0;
-    let tiltFrame = null;
-
-    const stepTilt = () => {
-      tiltFrame = null;
-      currentX += (targetX - currentX) * 0.14;
-      currentY += (targetY - currentY) * 0.14;
-
-      if (Math.abs(targetX - currentX) + Math.abs(targetY - currentY) > 0.02) {
-        tiltFrame = window.requestAnimationFrame(stepTilt);
-      } else {
-        currentX = targetX;
-        currentY = targetY;
-      }
-
-      heroPreview.style.setProperty('--tilt-x', currentY.toFixed(3) + 'deg');
-      heroPreview.style.setProperty('--tilt-y', currentX.toFixed(3) + 'deg');
-    };
-
-    const queueTilt = () => {
-      if (!tiltFrame) tiltFrame = window.requestAnimationFrame(stepTilt);
-    };
-
-    heroStage.addEventListener('pointermove', (event) => {
-      const rect = heroPreview.getBoundingClientRect();
-      const px = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
-      const py = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
-      targetX = (px - 0.5) * 2.8;
-      targetY = (0.5 - py) * 2.2;
-      heroPreview.style.setProperty('--spot-x', (px * 100).toFixed(1) + '%');
-      heroPreview.style.setProperty('--spot-y', (py * 100).toFixed(1) + '%');
-      queueTilt();
-    });
-
-    heroStage.addEventListener('pointerleave', () => {
-      targetX = 0;
-      targetY = 0;
-      queueTilt();
-    });
   }
 })();
