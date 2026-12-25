@@ -1,6 +1,6 @@
 # itzarrav.github.io
 
-Personal portfolio for **Arrav** — DevOps & LLMOps engineer in Noida, India.
+Freelance portfolio for **Arrav Pulkit** — cloud, AI and full-stack developer in Noida, India, open to selected projects.
 
 The site is a static, zero-build project designed for GitHub Pages at
 **https://itzarrav.github.io/**.
@@ -18,7 +18,7 @@ The site is a static, zero-build project designed for GitHub Pages at
 .
 ├── index.html                  # Single-page portfolio
 ├── styles.css                  # Design system + responsive layout
-├── script.js                   # Mobile menu, project preview tabs, copy-email, scroll spy
+├── script.js                   # Menu, preview tabs, copy-email, scroll spy, reveals, parallax
 ├── 404.html                    # Branded not-found page
 ├── favicon.svg                 # Site mark
 ├── robots.txt / sitemap.xml    # Crawler metadata
@@ -61,14 +61,16 @@ and JSON-LD URLs in `index.html`, and add `CNAME`.
 
 ## Content notes
 
-- All project facts come from the public `ItzArrav` GitHub repositories and the
-  live Zentriq site. Metrics such as "~12 MB tray idle target" (Grim) and
-  "8–11 MB working set" (LapCare) are the figures documented by their own READMEs.
-- The featured preview shows real product UI from Zentriq and Grim. The CV Agent and
-  Portfolio Studio cards use labelled workflow diagrams, not fabricated screenshots.
-- Email `arravpulkit@gmail.com` is taken from the author's public GitHub commits.
-- Product names and logos are trademarks of their owners. Icon sources are recorded in
-  `assets/icons/icons-credits.json`.
+- All project facts come from the public `ItzArrav` GitHub repositories, the live Zentriq site and the author's resume (Zentriq, Grim, Ashh-D, Portfolio Studio, LapCare, CV Agent, DataFlask internship, education and AWS training badges). Metrics such as "~12 MB tray idle target" (Grim) and "8–11 MB working set" (LapCare) are the figures documented by their own READMEs.
+- The featured preview shows real product UI from Zentriq and Grim. The Ashh-D, Portfolio Studio and CV Agent cards use labelled workflow diagrams, not fabricated screenshots.
+- Contact is limited to email (`arravpulkit@gmail.com`) and GitHub (`@ItzArrav`).
+- Icon sources are recorded in `assets/icons/icons-credits.json`.
+
+## Motion
+
+Scroll reveals, the hero entrance, the Zentriq pipeline pulse, Grim's waveform, the
+footer ticker and hover states are hand-written CSS and vanilla JS. Everything respects
+`prefers-reduced-motion`, and content stays visible when JavaScript is unavailable.
 
 ## Editing
 

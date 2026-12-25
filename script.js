@@ -183,6 +183,7 @@
   const tracked = [
     { id: 'zentriq', nav: 'work' },
     { id: 'work', nav: 'work' },
+    { id: 'services', nav: 'services' },
     { id: 'approach', nav: 'approach' },
     { id: 'about', nav: 'about' },
     { id: 'contact', nav: null }
@@ -221,5 +222,162 @@
     window.addEventListener('scroll', requestNavUpdate, { passive: true });
     window.addEventListener('resize', requestNavUpdate);
     updateNav();
+  }
+
+  /* ------------------------------------------------------------ scroll reveals */
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const revealEls = Array.from(doc.querySelectorAll('[data-reveal]'));
+
+  if (revealEls.length) {
+    const groups = new Map();
+    revealEls.forEach((el) => {
+      const parent = el.parentElement;
+      if (!parent) return;
+      if (!groups.has(parent)) groups.set(parent, []);
+      groups.get(parent).push(el);
+    });
+
+    groups.forEach((list) => {
+      if (list.length < 2) return;
+      list.forEach((el, index) => {
+        if (!el.style.getPropertyValue('--reveal-delay')) {
+          el.style.setProperty('--reveal-delay', Math.min(index * 80, 420) + 'ms');
+        }
+      });
+    });
+
+    if (reduceMotion.matches || !('IntersectionObserver' in window)) {
+      revealEls.forEach((el) => el.classList.add('is-revealed'));
+    } else {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-revealed');
+          revealObserver.unobserve(entry.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+      revealEls.forEach((el) => revealObserver.observe(el));
+    }
+  }
+
+  /* ------------------------------------------------------------ footer ticker */
+  const ticker = doc.querySelector('[data-ticker]');
+
+  if (ticker) {
+    if (reduceMotion.matches || !('IntersectionObserver' in window)) {
+      ticker.classList.add('is-running');
+    } else {
+      const tickerObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          ticker.classList.toggle('is-running', entry.isIntersecting);
+        });
+      }, { rootMargin: '80px 0px 80px 0px', threshold: 0.05 });
+
+      tickerObserver.observe(ticker);
+    }
+  }
+
+  /* ------------------------------------------------------------ header, progress, parallax */
+  const header = doc.getElementById('site-header');
+  const progressBar = doc.querySelector('.scroll-progress');
+  const orbit = doc.querySelector('[data-orbit]');
+  const footerEl = doc.getElementById('contact');
+  const parallaxEls = Array.from(doc.querySelectorAll('[data-parallax]'));
+  let scrollTicking = false;
+
+  const updateScrollEffects = () => {
+    scrollTicking = false;
+    const y = window.scrollY || window.pageYOffset || 0;
+    const vh = window.innerHeight || 1;
+
+    // read phase
+    const allowParallax = !reduceMotion.matches && (window.innerWidth || doc.documentElement.clientWidth) >= 900;
+    const parallaxValues = parallaxEls.map((el) => {
+      if (!allowParallax) return [el, null];
+      const amount = parseFloat(el.dataset.parallax) || 0;
+      const rect = el.getBoundingClientRect();
+      const viewportCenter = vh / 2;
+      const elementCenter = rect.top + rect.height / 2;
+      const ratio = (elementCenter - viewportCenter) / (viewportCenter + rect.height / 2);
+      const clamped = Math.max(-1, Math.min(1, ratio));
+      return [el, (-clamped * amount).toFixed(2) + 'px'];
+    });
+    const footerTop = footerEl ? footerEl.getBoundingClientRect().top : Infinity;
+
+    // write phase
+    parallaxValues.forEach(([el, value]) => {
+      if (value === null) el.style.removeProperty('--parallax-y');
+      else el.style.setProperty('--parallax-y', value);
+    });
+
+    if (header) header.classList.toggle('is-scrolled', y > 12);
+    if (orbit) orbit.classList.toggle('is-visible', y > vh * 0.9 && footerTop > vh * 0.45);
+
+    if (progressBar) {
+      const scrollable = doc.documentElement.scrollHeight - vh;
+      const progress = scrollable > 0 ? Math.max(0, Math.min(1, y / scrollable)) : 0;
+      progressBar.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
+    }
+  };
+
+  const requestScrollEffects = () => {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    window.requestAnimationFrame(updateScrollEffects);
+  };
+
+  window.addEventListener('scroll', requestScrollEffects, { passive: true });
+  window.addEventListener('resize', requestScrollEffects);
+  updateScrollEffects();
+
+  /* ------------------------------------------------------------ hero preview tilt */
+  const heroPreview = doc.querySelector('.hero-preview');
+  const heroStage = heroPreview ? heroPreview.closest('.hero__stage') : null;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  if (heroPreview && heroStage && finePointer.matches && !reduceMotion.matches) {
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let tiltFrame = null;
+
+    const stepTilt = () => {
+      tiltFrame = null;
+      currentX += (targetX - currentX) * 0.14;
+      currentY += (targetY - currentY) * 0.14;
+
+      if (Math.abs(targetX - currentX) + Math.abs(targetY - currentY) > 0.02) {
+        tiltFrame = window.requestAnimationFrame(stepTilt);
+      } else {
+        currentX = targetX;
+        currentY = targetY;
+      }
+
+      heroPreview.style.setProperty('--tilt-x', currentY.toFixed(3) + 'deg');
+      heroPreview.style.setProperty('--tilt-y', currentX.toFixed(3) + 'deg');
+    };
+
+    const queueTilt = () => {
+      if (!tiltFrame) tiltFrame = window.requestAnimationFrame(stepTilt);
+    };
+
+    heroStage.addEventListener('pointermove', (event) => {
+      const rect = heroPreview.getBoundingClientRect();
+      const px = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+      const py = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+      targetX = (px - 0.5) * 2.8;
+      targetY = (0.5 - py) * 2.2;
+      heroPreview.style.setProperty('--spot-x', (px * 100).toFixed(1) + '%');
+      heroPreview.style.setProperty('--spot-y', (py * 100).toFixed(1) + '%');
+      queueTilt();
+    });
+
+    heroStage.addEventListener('pointerleave', () => {
+      targetX = 0;
+      targetY = 0;
+      queueTilt();
+    });
   }
 })();
