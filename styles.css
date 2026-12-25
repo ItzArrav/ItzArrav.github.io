@@ -439,7 +439,7 @@ body.menu-open .site-header__bar {
 /* ---------------------------------------------------------------- hero */
 .hero {
   position: relative;
-  padding: 132px 0 68px;
+  padding: 124px 0 64px;
   overflow: clip;
 }
 
@@ -457,29 +457,6 @@ body.menu-open .site-header__bar {
 }
 
 .hero__inner { position: relative; z-index: 1; }
-
-.hero__status {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 7px 14px;
-  margin-bottom: 24px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--ink-soft);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.2;
-}
-
-.hero__status-mark {
-  width: 7px;
-  height: 7px;
-  border-radius: 2px;
-  background: var(--accent);
-  flex: none;
-}
 
 .hero__title {
   margin-bottom: 16px;
@@ -527,27 +504,12 @@ body.menu-open .site-header__bar {
   color: var(--muted);
 }
 
-.hero__location {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 28px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--ink-soft);
+.hero__meta {
+  margin-bottom: 24px;
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.01em;
 }
-
-.hero__pin {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
-  background: var(--surface);
-  color: var(--accent-text);
-}
-.hero__pin svg { fill: none; stroke: currentColor; stroke-width: 1.5; }
 
 .hero__actions {
   display: flex;
@@ -691,8 +653,8 @@ body.menu-open .site-header__bar {
 
 .highlight-card {
   display: grid;
-  grid-template-columns: 10px minmax(0, 1fr);
-  gap: 14px;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
   align-items: start;
   padding: 20px 22px;
   border: 1px solid var(--line);
@@ -707,12 +669,11 @@ body.menu-open .site-header__bar {
   box-shadow: 0 18px 34px -26px rgba(20, 21, 15, 0.28);
 }
 
-.highlight-card__dot {
-  width: 7px;
-  height: 7px;
-  margin-top: 7px;
-  border-radius: 50%;
-  background: var(--accent);
+.highlight-card__num {
+  padding-top: 2px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--accent-text);
 }
 
 .highlight-card h3 {
@@ -751,23 +712,12 @@ body.menu-open .site-header__bar {
 }
 
 .exp-box__title {
-  display: flex;
-  align-items: center;
-  gap: 9px;
   margin-bottom: 18px;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--ink-soft);
-}
-
-.cat-dot {
-  width: 6px;
-  height: 6px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--accent);
 }
 
 .skill-pills {
@@ -879,12 +829,6 @@ body.menu-open .site-header__bar {
   color: var(--ink-soft);
   font-size: 12.5px;
   font-weight: 500;
-}
-
-.meta-pill--accent {
-  border-color: rgba(176, 54, 18, 0.35);
-  background: rgba(255, 90, 43, 0.12);
-  color: var(--accent-text);
 }
 
 .meta-pill--link {
@@ -1099,8 +1043,7 @@ body.menu-open .site-header__bar {
   font-weight: 600;
 }
 
-.frame-live { display: inline-flex; align-items: center; gap: 6px; }
-.frame-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
+.frame-live { display: inline-flex; align-items: center; }
 
 /* pipeline strip under Zentriq */
 .pipeline {
@@ -1814,7 +1757,7 @@ body.menu-open .site-header__bar {
 }
 
 @media (max-width: 639px) {
-  .hero { padding: 104px 0 48px; }
+  .hero { padding: 98px 0 44px; }
   .hero__title { font-size: clamp(2.65rem, 12.5vw, 3.6rem); }
   .hero__lead { font-size: 1.25rem; }
   .hero__actions .btn { flex: 1 1 auto; }
