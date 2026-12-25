@@ -61,14 +61,14 @@ and JSON-LD URLs in `index.html`, and add `CNAME`.
 
 ## Content notes
 
-- All project facts come from the public `ItzArrav` GitHub repositories, the live Zentriq site and the author's resume (Zentriq, Grim, Ashh-D, Portfolio Studio, LapCare, CV Agent, DataFlask internship, education and AWS training badges). Metrics such as "~12 MB tray idle target" (Grim) and "8–11 MB working set" (LapCare) are the figures documented by their own READMEs.
+- All project facts come from the public `ItzArrav` GitHub repositories, the live Zentriq site and the author's resume (Zentriq, Grim, Ashh-D, Portfolio Studio, LapCare, CV Agent, DataFlask, education and AWS training badges). Metrics such as "~12 MB tray idle target" (Grim) and "8–11 MB working set" (LapCare) are the figures documented by their own READMEs.
 - The featured preview shows real product UI from Zentriq and Grim. The Ashh-D, Portfolio Studio and CV Agent cards use labelled workflow diagrams, not fabricated screenshots.
 - Contact is limited to email (`arravpulkit@gmail.com`) and GitHub (`@ItzArrav`).
 - Icon sources are recorded in `assets/icons/icons-credits.json`.
 
 ## Motion & interactions
 
-A morphing floating pill navbar, architectural dashed dividers, an interactive Selected Work carousel (`Zentriq` / `Ashh-D` / `Portfolio Studio`) with inner `Zentriq` view switcher, 1-click copy buttons for email and `git clone` commands, scroll reveals, the Zentriq pipeline pulse and Grim's waveform are hand-written CSS and vanilla JS. Everything respects `prefers-reduced-motion`, and all slides remain visible when JavaScript is unavailable.
+A morphing floating pill navbar with a gliding active indicator, eased anchor scrolling, architectural dashed dividers that draw in on scroll, hero masked reveal and subtle grid parallax, metric count-ups, an interactive Selected Work carousel (`Zentriq` / `Ashh-D` / `Portfolio Studio`) with directional slides, damped 3D showcase tilt and inner `Zentriq` view switcher, subtle warm pointer sheen on cards, 1-click copy buttons for email and `git clone` commands, scroll reveals, the Zentriq pipeline pulse and Grim's waveform are hand-written CSS and vanilla JS. Everything respects `prefers-reduced-motion`, and all slides remain visible when JavaScript is unavailable.
 
 ## Editing
 

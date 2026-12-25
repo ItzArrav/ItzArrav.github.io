@@ -94,6 +94,7 @@
         <a class="site-nav__link" href="#open-source" data-nav-link="open-source">Open Source</a>
         <span class="site-nav__sep" aria-hidden="true">|</span>
         <a class="site-nav__link" href="#contact" data-nav-link="contact">Contact</a>
+        <span class="site-nav__indicator" aria-hidden="true"></span>
       </nav>
 
       <div class="site-header__actions">
@@ -125,8 +126,8 @@
     <!-- HERO -->
     <section class="hero hero--grid" id="top" aria-labelledby="hero-title">
       <div class="wrap hero__inner">
-        <h1 id="hero-title" class="hero__title hero-enter hero-enter--1">
-          Arrav Pulkit<span class="hero__cursor" aria-hidden="true"></span>
+        <h1 id="hero-title" class="hero__title">
+          <span class="hero__title-mask"><span class="hero__title-inner">Arrav Pulkit<span class="hero__cursor" aria-hidden="true"></span></span></span>
         </h1>
 
         <p class="hero__role mono hero-enter hero-enter--2">
@@ -162,22 +163,22 @@
 
     <!-- METRICS STRIP -->
     <section class="metrics-strip" aria-label="Key numbers">
-      <div class="divider" aria-hidden="true"></div>
+      <div class="divider" aria-hidden="true" data-divider></div>
       <div class="wrap metrics-grid" data-reveal>
         <div class="metric">
-          <span class="metric__val">06</span>
+          <span class="metric__val" data-count-to="6" data-count-pad="2">06</span>
           <p class="metric__label">Production &amp; open-source builds across AI QA, DevOps agents, RAG and Rust</p>
         </div>
         <div class="metric">
-          <span class="metric__val">11</span>
+          <span class="metric__val" data-count-to="11">11</span>
           <p class="metric__label">Autonomous execution tools in Ashh-D across Terraform, kubectl, Git and shell</p>
         </div>
         <div class="metric">
-          <span class="metric__val">~12 MB</span>
+          <span class="metric__val" data-count-to="12" data-count-prefix="~" data-count-suffix=" MB">~12 MB</span>
           <p class="metric__label">Tray idle target for Grim local GPU dictation across 90+ Whisper languages</p>
         </div>
         <div class="metric">
-          <span class="metric__val">2× AWS</span>
+          <span class="metric__val" data-count-to="2" data-count-suffix="× AWS">2× AWS</span>
           <p class="metric__label">AWS Partner Technical Accredited &amp; Cloud Essentials training badges</p>
         </div>
       </div>
@@ -185,7 +186,7 @@
 
     <!-- 01 / ABOUT -->
     <section class="section" id="about" aria-labelledby="about-title">
-      <div class="divider" aria-hidden="true"></div>
+      <div class="divider" aria-hidden="true" data-divider></div>
       <div class="wrap">
         <header class="sec-head" data-reveal>
           <p class="sec-eyebrow mono">01 / ABOUT</p>
@@ -232,36 +233,36 @@
             </div>
           </div>
 
-          <ul class="highlight-stack" aria-label="Core strengths" data-reveal>
-            <li class="highlight-card">
+          <ul class="highlight-stack" aria-label="Core strengths">
+            <li class="highlight-card" data-reveal data-sheen>
               <span class="highlight-card__num mono" aria-hidden="true">01</span>
               <div>
                 <h3>Cloud &amp; AWS infrastructure</h3>
                 <p>EC2, S3, IAM and ECS environments provisioned with Terraform IaC, Docker &amp; Docker Compose, Kubernetes, Jenkins and GitHub Actions CI/CD.</p>
               </div>
             </li>
-            <li class="highlight-card">
+            <li class="highlight-card" data-reveal data-sheen>
               <span class="highlight-card__num mono" aria-hidden="true">02</span>
               <div>
                 <h3>Generative AI, RAG &amp; agents</h3>
                 <p>LangChain and LangGraph pipelines, Anthropic Claude API, OpenRouter, structured JSON outputs, pgvector memory and LLM evaluation with guardrails.</p>
               </div>
             </li>
-            <li class="highlight-card">
+            <li class="highlight-card" data-reveal data-sheen>
               <span class="highlight-card__num mono" aria-hidden="true">03</span>
               <div>
                 <h3>Full-stack product delivery</h3>
                 <p>React, Next.js, TypeScript and Three.js front ends connected to FastAPI or Express APIs backed by PostgreSQL and SQLite.</p>
               </div>
             </li>
-            <li class="highlight-card">
+            <li class="highlight-card" data-reveal data-sheen>
               <span class="highlight-card__num mono" aria-hidden="true">04</span>
               <div>
                 <h3>Observability &amp; SRE automation</h3>
                 <p>7-container Prometheus, Grafana, AlertManager and Loki stacks, SolarWinds monitoring, Playwright audits, Bash and PowerShell automation.</p>
               </div>
             </li>
-            <li class="highlight-card">
+            <li class="highlight-card" data-reveal data-sheen>
               <span class="highlight-card__num mono" aria-hidden="true">05</span>
               <div>
                 <h3>Low-memory native Rust tools</h3>
@@ -275,7 +276,7 @@
 
     <!-- 02 / TECHNICAL EXPERTISE -->
     <section class="section" id="expertise" aria-labelledby="expertise-title">
-      <div class="divider" aria-hidden="true"></div>
+      <div class="divider" aria-hidden="true" data-divider></div>
       <div class="wrap">
         <header class="sec-head" data-reveal>
           <p class="sec-eyebrow mono">02 / TECHNICAL EXPERTISE</p>
@@ -284,7 +285,7 @@
         </header>
 
         <div class="bento-expertise">
-          <article class="exp-box" data-reveal>
+          <article class="exp-box" data-reveal data-sheen>
             <h3 class="exp-box__title mono">Generative AI &amp; LLMs</h3>
             <ul class="skill-pills">
               <li><img src="assets/icons/python.svg" alt="" width="15" height="15" loading="lazy">Python</li>
@@ -301,7 +302,7 @@
             </ul>
           </article>
 
-          <article class="exp-box" data-reveal>
+          <article class="exp-box" data-reveal data-sheen>
             <h3 class="exp-box__title mono">Backend &amp; Full-Stack</h3>
             <ul class="skill-pills">
               <li><img src="assets/icons/fastapi.svg" alt="" width="15" height="15" loading="lazy">FastAPI</li>
@@ -318,7 +319,7 @@
             </ul>
           </article>
 
-          <article class="exp-box" data-reveal>
+          <article class="exp-box" data-reveal data-sheen>
             <h3 class="exp-box__title mono">Cloud &amp; DevOps</h3>
             <ul class="skill-pills">
               <li><img src="assets/icons/aws.svg" alt="" width="15" height="15" loading="lazy">AWS</li>
@@ -334,7 +335,7 @@
             </ul>
           </article>
 
-          <article class="exp-box" data-reveal>
+          <article class="exp-box" data-reveal data-sheen>
             <h3 class="exp-box__title mono">Systems &amp; Observability</h3>
             <ul class="skill-pills">
               <li><img src="assets/icons/ubuntu.svg" alt="" width="15" height="15" loading="lazy">Ubuntu</li>
@@ -351,7 +352,7 @@
             </ul>
           </article>
 
-          <article class="exp-box" data-reveal>
+          <article class="exp-box" data-reveal data-sheen>
             <h3 class="exp-box__title mono">Networking &amp; Security</h3>
             <ul class="skill-pills">
               <li class="pill-plain">DNS (DoH / AdGuard)</li>
@@ -363,7 +364,7 @@
             </ul>
           </article>
 
-          <article class="exp-box" data-reveal>
+          <article class="exp-box" data-reveal data-sheen>
             <h3 class="exp-box__title mono">QA Automation &amp; Native Tools</h3>
             <ul class="skill-pills">
               <li><img src="assets/icons/playwright.svg" alt="" width="15" height="15" loading="lazy">Playwright</li>
@@ -391,7 +392,7 @@
 
     <!-- 03 / EXPERIENCE & SERVICES -->
     <section class="section" id="experience" aria-labelledby="experience-title">
-      <div class="divider" aria-hidden="true"></div>
+      <div class="divider" aria-hidden="true" data-divider></div>
       <div class="wrap">
         <header class="sec-head" data-reveal>
           <p class="sec-eyebrow mono">03 / EXPERIENCE</p>
@@ -400,7 +401,7 @@
         </header>
 
         <div class="experience-list">
-          <article class="exp-card" data-reveal>
+          <article class="exp-card" data-reveal data-sheen>
             <div class="exp-card__meta">
               <p class="exp-card__type mono">FREELANCE · REMOTE</p>
               <h3>Cloud, AI &amp; Full-Stack Developer</h3>
@@ -435,10 +436,10 @@
             </div>
           </article>
 
-          <article class="exp-card" data-reveal>
+          <article class="exp-card" data-reveal data-sheen>
             <div class="exp-card__meta">
-              <p class="exp-card__type mono">INTERNSHIP · ON-SITE</p>
-              <h3>System Engineer Intern</h3>
+              <p class="exp-card__type mono">FULL-TIME · ON-SITE</p>
+              <h3>System Engineer</h3>
               <p class="exp-card__org">DataFlask</p>
               <p class="exp-card__loc">Noida, India</p>
             </div>
@@ -467,7 +468,7 @@
 
     <!-- 04 / SELECTED WORK (INTERACTIVE CAROUSEL) -->
     <section class="section" id="work" aria-labelledby="work-title">
-      <div class="divider" aria-hidden="true"></div>
+      <div class="divider" aria-hidden="true" data-divider></div>
       <div class="wrap" data-carousel>
         <div class="work-top">
           <header class="sec-head sec-head--compact" data-reveal>
@@ -536,7 +537,7 @@
             </div>
 
             <div class="work-slide__media">
-              <div class="showcase-frame">
+              <div class="showcase-frame" data-tilt>
                 <div class="showcase-frame__bar">
                   <span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                   <span class="frame-url mono">zentriq.duckdns.org</span>
@@ -617,7 +618,7 @@
             </div>
 
             <div class="work-slide__media">
-              <div class="showcase-frame">
+              <div class="showcase-frame" data-tilt>
                 <div class="showcase-frame__bar">
                   <span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                   <span class="frame-url mono">ashh-d · agent architecture</span>
@@ -703,7 +704,7 @@
             </div>
 
             <div class="work-slide__media">
-              <div class="showcase-frame">
+              <div class="showcase-frame" data-tilt>
                 <div class="showcase-frame__bar">
                   <span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                   <span class="frame-url mono">portfolio-studio · pipeline</span>
@@ -771,7 +772,7 @@
 
     <!-- 05 / OPEN-SOURCE & NATIVE TOOLS -->
     <section class="section" id="open-source" aria-labelledby="os-title">
-      <div class="divider" aria-hidden="true"></div>
+      <div class="divider" aria-hidden="true" data-divider></div>
       <div class="wrap">
         <header class="sec-head" data-reveal>
           <p class="sec-eyebrow mono">05 / OPEN SOURCE &amp; SYSTEMS</p>
@@ -781,7 +782,7 @@
 
         <div class="os-grid">
           <!-- Grim -->
-          <article class="os-card" data-reveal>
+          <article class="os-card" data-reveal data-sheen>
             <div class="os-card__media">
               <img src="assets/img/grim-listening.webp" width="1500" height="813" alt="Grim dictation dashboard showing the live listening pill, waveform, language switcher and recent captures." loading="lazy" decoding="async">
               <div class="os-wave" aria-hidden="true">
@@ -822,7 +823,7 @@
           </article>
 
           <!-- LapCare -->
-          <article class="os-card" data-reveal>
+          <article class="os-card" data-reveal data-sheen>
             <div class="os-card__media">
               <img src="assets/img/lapcare.webp" width="1200" height="815" alt="LapCare Windows dashboard displaying screen-on time, battery level, runtime remaining, battery health and memory usage." loading="lazy" decoding="async">
               <div class="os-badge mono">8–11 MB · v0.1.0</div>
@@ -852,7 +853,7 @@
           </article>
 
           <!-- CV Agent -->
-          <article class="os-card" data-reveal>
+          <article class="os-card" data-reveal data-sheen>
             <div class="os-card__media os-card__media--diagram" role="img" aria-label="CV Agent architecture diagram: CV classification, role fit and feedback sentiment feeding a per-call usage ledger.">
               <div class="mini-arch" aria-hidden="true">
                 <div class="mini-arch__top mono">
@@ -896,7 +897,7 @@
 
     <!-- 06 / CONTACT, EDUCATION & CREDENTIALS -->
     <section class="section contact-section" id="contact" aria-labelledby="contact-title">
-      <div class="divider" aria-hidden="true"></div>
+      <div class="divider" aria-hidden="true" data-divider></div>
       <div class="wrap">
         <header class="sec-head" data-reveal>
           <p class="sec-eyebrow mono">06 / CONTACT</p>
@@ -904,9 +905,9 @@
           <p class="sec-sub">Open to freelance web apps, RAG/AI agents and AWS/DevOps projects. Email is the fastest way to reach me. I reply within one business day, IST.</p>
         </header>
 
-        <div class="contact-bento" data-reveal>
+        <div class="contact-bento">
           <div class="contact-bento__left">
-            <div class="info-card">
+            <div class="info-card" data-reveal data-sheen>
               <span class="info-card__label mono">EMAIL</span>
               <div class="info-card__row">
                 <a class="info-card__value info-card__value--link" href="mailto:arravpulkit@gmail.com">arravpulkit@gmail.com</a>
@@ -915,7 +916,7 @@
               <p class="info-card__sub">Direct freelance &amp; project inquiries</p>
             </div>
 
-            <div class="info-card">
+            <div class="info-card" data-reveal data-sheen>
               <span class="info-card__label mono">GITHUB</span>
               <a class="info-card__value info-card__value--link" href="https://github.com/ItzArrav" target="_blank" rel="noopener">
                 @ItzArrav
@@ -925,20 +926,20 @@
               <p class="info-card__sub">29 public repos · On GitHub since 2023</p>
             </div>
 
-            <div class="info-card">
+            <div class="info-card" data-reveal data-sheen>
               <span class="info-card__label mono">AVAILABILITY</span>
               <p class="info-card__value">Open to freelance · Remote</p>
               <p class="info-card__sub">Fixed scope, weekly updates &amp; handover</p>
             </div>
 
-            <div class="info-card">
+            <div class="info-card" data-reveal data-sheen>
               <span class="info-card__label mono">LOCATION</span>
               <p class="info-card__value">Noida, India</p>
               <p class="info-card__sub">IST (UTC+5:30)</p>
             </div>
           </div>
 
-          <aside class="edu-card" aria-label="Education and AWS credentials">
+          <aside class="edu-card" aria-label="Education and AWS credentials" data-reveal>
             <div class="edu-card__group">
               <span class="edu-card__label mono">EDUCATION</span>
               <div class="edu-item">
@@ -971,7 +972,7 @@
   </main>
 
   <footer class="site-footer">
-    <div class="divider" aria-hidden="true"></div>
+    <div class="divider" aria-hidden="true" data-divider></div>
     <div class="wrap footer-row">
       <p>© 2026 Arrav Pulkit · Noida, India</p>
       <nav class="footer-nav" aria-label="Footer">
