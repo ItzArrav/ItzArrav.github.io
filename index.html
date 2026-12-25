@@ -35,7 +35,7 @@
       .menu-toggle, .mobile-menu, .copy-btn, .carousel-tabs, .carousel-controls, .frame-tabs { display: none !important; }
       .work-slide[hidden] { display: grid !important; margin-top: 48px; padding-top: 48px; border-top: 1px solid rgba(20, 21, 15, 0.14); }
       .zentriq-shot[hidden] { display: block !important; margin-top: 12px; }
-      @media (max-width: 900px) {
+      @media (max-width: 960px) {
         .site-header__cta { display: none; }
         .site-nav { display: flex; gap: 12px; margin-inline: auto 0; }
         .site-nav__sep { display: none; }
@@ -83,6 +83,8 @@
       </a>
 
       <nav class="site-nav" aria-label="Primary">
+        <a class="site-nav__link" href="#services" data-nav-link="services">Services</a>
+        <span class="site-nav__sep" aria-hidden="true">|</span>
         <a class="site-nav__link" href="#about" data-nav-link="about">About</a>
         <span class="site-nav__sep" aria-hidden="true">|</span>
         <a class="site-nav__link" href="#expertise" data-nav-link="expertise">Expertise</a>
@@ -108,12 +110,13 @@
 
   <div class="mobile-menu" id="mobile-menu" hidden>
     <nav class="mobile-menu__nav" aria-label="Mobile">
-      <a href="#about"><span class="mobile-menu__num">01</span> About</a>
-      <a href="#expertise"><span class="mobile-menu__num">02</span> Expertise</a>
-      <a href="#experience"><span class="mobile-menu__num">03</span> Experience</a>
-      <a href="#work"><span class="mobile-menu__num">04</span> Work</a>
-      <a href="#open-source"><span class="mobile-menu__num">05</span> Open Source</a>
-      <a href="#contact"><span class="mobile-menu__num">06</span> Contact</a>
+      <a href="#services"><span class="mobile-menu__num">01</span> Services</a>
+      <a href="#about"><span class="mobile-menu__num">02</span> About</a>
+      <a href="#expertise"><span class="mobile-menu__num">03</span> Expertise</a>
+      <a href="#experience"><span class="mobile-menu__num">04</span> Experience</a>
+      <a href="#work"><span class="mobile-menu__num">05</span> Work</a>
+      <a href="#open-source"><span class="mobile-menu__num">06</span> Open Source</a>
+      <a href="#contact"><span class="mobile-menu__num">07</span> Contact</a>
     </nav>
     <div class="mobile-menu__foot">
       <a class="btn btn--primary btn--lg" href="mailto:arravpulkit@gmail.com">Email arravpulkit@gmail.com</a>
@@ -184,12 +187,100 @@
       </div>
     </section>
 
-    <!-- 01 / ABOUT -->
+    <!-- 01 / SERVICES -->
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="divider" aria-hidden="true" data-divider></div>
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="sec-eyebrow mono">01 / SERVICES</p>
+          <h2 id="services-title">Fixed-Scope Sprints</h2>
+          <p class="sec-sub">Three productized engagements with clear deliverables, fixed timelines and full repository handover.</p>
+        </header>
+
+        <div class="sprints-grid">
+          <article class="sprint-card" data-reveal data-sheen>
+            <div class="sprint-card__head">
+              <span class="sprint-card__num mono">SPRINT 01</span>
+              <span class="sprint-card__time mono">2–3 weeks</span>
+            </div>
+            <h3>AI / RAG MVP Sprint</h3>
+            <p class="sprint-card__lead">Turn internal docs, PDFs or an AI product idea into a deployed web app with grounded retrieval and predictable token spend.</p>
+            <p class="sprint-card__label mono">What ships</p>
+            <ul class="exp-bullets exp-bullets--compact">
+              <li>React or Next.js front end connected to a FastAPI backend with PostgreSQL and pgvector storage.</li>
+              <li>LangChain, LangGraph or Claude API retrieval and agent workflow with constrained structured JSON outputs.</li>
+              <li>Evaluation suite, per-call token and cost tracking, Docker setup and live cloud deployment.</li>
+            </ul>
+            <div class="sprint-card__foot">
+              <p class="sprint-card__proof">Proof: <a href="#work" data-open-slide="2">Portfolio Studio</a> &amp; <a href="#open-source">CV Agent</a></p>
+              <a class="btn btn--secondary sprint-card__cta" href="#contact" data-sprint-cta="AI / RAG MVP Sprint">
+                Scope this sprint
+                <svg class="icon-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="sprint-card" data-reveal data-sheen>
+            <div class="sprint-card__head">
+              <span class="sprint-card__num mono">SPRINT 02</span>
+              <span class="sprint-card__time mono">1 week</span>
+            </div>
+            <h3>Automated QA &amp; CI Gate</h3>
+            <p class="sprint-card__lead">Catch broken signups, UI regressions and 5xx failures automatically on every pull request before customers see them.</p>
+            <p class="sprint-card__label mono">What ships</p>
+            <ul class="exp-bullets exp-bullets--compact">
+              <li>Deterministic Playwright end-to-end test suite covering critical user journeys and edge cases.</li>
+              <li>GitHub Actions CI gate that runs on every PR and blocks regressions before merge.</li>
+              <li>Failure screenshots, step-level latency telemetry and formatted Excel audit reports.</li>
+            </ul>
+            <div class="sprint-card__foot">
+              <p class="sprint-card__proof">Proof: <a href="https://zentriq.duckdns.org/" target="_blank" rel="noopener">Live Zentriq<span class="sr-only"> (opens in new tab)</span></a> &amp; <a href="#work" data-open-slide="0">Case study</a></p>
+              <a class="btn btn--secondary sprint-card__cta" href="#contact" data-sprint-cta="Automated QA & CI Gate">
+                Scope this sprint
+                <svg class="icon-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="sprint-card" data-reveal data-sheen>
+            <div class="sprint-card__head">
+              <span class="sprint-card__num mono">SPRINT 03</span>
+              <span class="sprint-card__time mono">1 week</span>
+            </div>
+            <h3>Production Launch &amp; Monitoring</h3>
+            <p class="sprint-card__lead">Move an existing app off ad-hoc hosting onto a hardened AWS setup with automated deploys and real-time alerts.</p>
+            <p class="sprint-card__label mono">What ships</p>
+            <ul class="exp-bullets exp-bullets--compact">
+              <li>Docker and Docker Compose stack deployed on AWS EC2 or ECS behind Nginx HTTPS/SSL termination.</li>
+              <li>Automated Jenkins or GitHub Actions CI/CD pipeline with reproducible Terraform IaC configs.</li>
+              <li>Prometheus, Grafana, AlertManager and Loki observability for uptime, logs and incident alerts.</li>
+            </ul>
+            <div class="sprint-card__foot">
+              <p class="sprint-card__proof">Proof: <a href="#work" data-open-slide="1">Ashh-D observability stack</a> &amp; <a href="#experience">DataFlask</a></p>
+              <a class="btn btn--secondary sprint-card__cta" href="#contact" data-sprint-cta="Production Launch & Monitoring">
+                Scope this sprint
+                <svg class="icon-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="sprints-note" data-reveal>
+          <p class="sprints-note__text"><span class="mono">FIXED SCOPE · WEEKLY DEMOS</span> Need a custom engagement or combine two sprints?</p>
+          <a class="sprints-note__link" href="#contact" data-sprint-cta="Custom Scope Sprint">
+            Send your stack &amp; timeline
+            <svg class="icon-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / ABOUT -->
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="divider" aria-hidden="true" data-divider></div>
       <div class="wrap">
         <header class="sec-head" data-reveal>
-          <p class="sec-eyebrow mono">01 / ABOUT</p>
+          <p class="sec-eyebrow mono">02 / ABOUT</p>
           <h2 id="about-title">About</h2>
         </header>
 
@@ -274,12 +365,12 @@
       </div>
     </section>
 
-    <!-- 02 / TECHNICAL EXPERTISE -->
+    <!-- 03 / TECHNICAL EXPERTISE -->
     <section class="section" id="expertise" aria-labelledby="expertise-title">
       <div class="divider" aria-hidden="true" data-divider></div>
       <div class="wrap">
         <header class="sec-head" data-reveal>
-          <p class="sec-eyebrow mono">02 / TECHNICAL EXPERTISE</p>
+          <p class="sec-eyebrow mono">03 / TECHNICAL EXPERTISE</p>
           <h2 id="expertise-title">Technical Expertise</h2>
           <p class="sec-sub">A cloud, AI and full-stack toolkit for taking products from blank repo to monitored production.</p>
         </header>
@@ -390,13 +481,13 @@
       </div>
     </section>
 
-    <!-- 03 / EXPERIENCE & SERVICES -->
+    <!-- 04 / EXPERIENCE -->
     <section class="section" id="experience" aria-labelledby="experience-title">
       <div class="divider" aria-hidden="true" data-divider></div>
       <div class="wrap">
         <header class="sec-head" data-reveal>
-          <p class="sec-eyebrow mono">03 / EXPERIENCE</p>
-          <h2 id="experience-title">Experience &amp; Services</h2>
+          <p class="sec-eyebrow mono">04 / EXPERIENCE</p>
+          <h2 id="experience-title">Experience</h2>
           <p class="sec-sub">Independent freelance product &amp; cloud engineering alongside hands-on Linux and DevOps infrastructure work.</p>
         </header>
 
@@ -466,13 +557,13 @@
       </div>
     </section>
 
-    <!-- 04 / SELECTED WORK (INTERACTIVE CAROUSEL) -->
+    <!-- 05 / SELECTED WORK (INTERACTIVE CAROUSEL) -->
     <section class="section" id="work" aria-labelledby="work-title">
       <div class="divider" aria-hidden="true" data-divider></div>
       <div class="wrap" data-carousel>
         <div class="work-top">
           <header class="sec-head sec-head--compact" data-reveal>
-            <p class="sec-eyebrow mono">04 / SELECTED WORK</p>
+            <p class="sec-eyebrow mono">05 / SELECTED WORK</p>
             <h2 id="work-title">Selected Work</h2>
             <p class="sec-sub">Cloud and generative AI systems built and deployed end to end.</p>
           </header>
@@ -770,12 +861,12 @@
       </div>
     </section>
 
-    <!-- 05 / OPEN-SOURCE & NATIVE TOOLS -->
+    <!-- 06 / OPEN SOURCE & SYSTEMS -->
     <section class="section" id="open-source" aria-labelledby="os-title">
       <div class="divider" aria-hidden="true" data-divider></div>
       <div class="wrap">
         <header class="sec-head" data-reveal>
-          <p class="sec-eyebrow mono">05 / OPEN SOURCE &amp; SYSTEMS</p>
+          <p class="sec-eyebrow mono">06 / OPEN SOURCE &amp; SYSTEMS</p>
           <h2 id="os-title">Open-Source &amp; Native Tools</h2>
           <p class="sec-sub">Public repositories built for tight resource constraints and inspectable execution.</p>
         </header>
@@ -895,25 +986,26 @@
       </div>
     </section>
 
-    <!-- 06 / CONTACT, EDUCATION & CREDENTIALS -->
+    <!-- 07 / CONTACT, EDUCATION & CREDENTIALS -->
     <section class="section contact-section" id="contact" aria-labelledby="contact-title">
       <div class="divider" aria-hidden="true" data-divider></div>
       <div class="wrap">
         <header class="sec-head" data-reveal>
-          <p class="sec-eyebrow mono">06 / CONTACT</p>
+          <p class="sec-eyebrow mono">07 / CONTACT</p>
           <h2 id="contact-title">Tell me what has to ship</h2>
           <p class="sec-sub">Open to freelance web apps, RAG/AI agents and AWS/DevOps projects. Email is the fastest way to reach me. I reply within one business day, IST.</p>
         </header>
 
         <div class="contact-bento">
           <div class="contact-bento__left">
-            <div class="info-card" data-reveal data-sheen>
+            <div class="info-card" data-reveal data-sheen data-email-card>
               <span class="info-card__label mono">EMAIL</span>
               <div class="info-card__row">
-                <a class="info-card__value info-card__value--link" href="mailto:arravpulkit@gmail.com">arravpulkit@gmail.com</a>
+                <a class="info-card__value info-card__value--link" href="mailto:arravpulkit@gmail.com" data-contact-email>arravpulkit@gmail.com</a>
                 <button class="copy-btn" type="button" data-copy="arravpulkit@gmail.com" data-copy-label="Email address">Copy</button>
               </div>
               <p class="info-card__sub">Direct freelance &amp; project inquiries</p>
+              <p class="info-card__context mono" data-sprint-note hidden></p>
             </div>
 
             <div class="info-card" data-reveal data-sheen>
@@ -976,6 +1068,7 @@
     <div class="wrap footer-row">
       <p>© 2026 Arrav Pulkit · Noida, India</p>
       <nav class="footer-nav" aria-label="Footer">
+        <a href="#services">Services</a>
         <a href="#about">About</a>
         <a href="#expertise">Expertise</a>
         <a href="#experience">Experience</a>

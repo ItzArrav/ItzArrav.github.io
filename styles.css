@@ -298,7 +298,7 @@ code {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
   width: min(100%, var(--max));
   height: 60px;
   margin-inline: auto;
@@ -365,7 +365,7 @@ body.menu-open .site-header__bar {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .site-nav__sep {
@@ -610,7 +610,178 @@ body.menu-open .site-header__bar {
   color: var(--muted);
 }
 
-/* ---------------------------------------------------------------- 01 about */
+/* ---------------------------------------------------------------- 01 services / sprints */
+.sprints-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.sprint-card {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 24px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  transition: border-color 0.22s ease, transform 0.26s var(--ease), box-shadow 0.26s var(--ease);
+}
+
+.sprint-card:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-3px);
+  box-shadow: 0 24px 44px -30px rgba(20, 21, 15, 0.34);
+}
+
+.sprint-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sprint-card__num {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--accent-text);
+}
+
+.sprint-card__time {
+  padding: 4px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.sprint-card h3 {
+  margin-bottom: 10px;
+  font-size: 1.32rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.sprint-card__lead {
+  margin-bottom: 18px;
+  font-size: 14.5px;
+  line-height: 1.56;
+  color: var(--muted);
+}
+
+.sprint-card__label {
+  margin-bottom: 10px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.sprint-card .exp-bullets {
+  gap: 9px;
+  margin-bottom: 20px;
+}
+
+.sprint-card .exp-bullets li {
+  font-size: 14px;
+  line-height: 1.52;
+}
+
+.sprint-card__foot {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sprint-card__proof {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.sprint-card__proof a {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgba(20, 21, 15, 0.3);
+  text-underline-offset: 3px;
+}
+
+.sprint-card__proof a:hover {
+  color: var(--accent-text);
+  text-decoration-color: var(--accent-text);
+}
+
+.sprint-card__cta {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.sprints-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-top: 16px;
+  padding: 16px 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.sprints-note__text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 14px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.sprints-note__text .mono {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  color: var(--accent-text);
+}
+
+.sprints-note__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(20, 21, 15, 0.3);
+  text-underline-offset: 4px;
+}
+
+.sprints-note__link:hover {
+  color: var(--accent-text);
+  text-decoration-color: var(--accent-text);
+}
+
+.sprints-note__link:hover .icon-arrow {
+  transform: translateX(2px);
+}
+
+/* ---------------------------------------------------------------- 02 about */
 .about-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
@@ -1608,6 +1779,17 @@ body.menu-open .site-header__bar {
   color: var(--muted);
 }
 
+.info-card__context {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--accent-text);
+}
+
+.info-card.is-highlighted {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 90, 43, 0.16);
+}
+
 .edu-card {
   display: flex;
   flex-direction: column;
@@ -1803,12 +1985,13 @@ body.menu-open .site-header__bar {
 }
 
 @media (max-width: 960px) {
+  .sprints-grid { grid-template-columns: minmax(0, 1fr); }
   .about-grid { grid-template-columns: minmax(0, 1fr); }
   .exp-card { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .site-nav,
   .site-header__cta { display: none; }
   .menu-toggle { display: inline-flex; }
@@ -1863,6 +2046,8 @@ body.menu-open .site-header__bar {
   .section { padding-bottom: 64px; }
   .sec-head { padding-top: 52px; margin-bottom: 28px; }
   .exp-card { padding: 22px; }
+  .sprint-card { padding: 22px 20px; }
+  .sprints-note { padding: 14px 18px; }
   .learning-bar__badge { margin-left: 0; }
 
   .carousel-tabs { border-radius: 16px; width: 100%; }
@@ -1919,4 +2104,5 @@ body.menu-open .site-header__bar {
   .js [data-reveal] { opacity: 1 !important; translate: none !important; }
   body { background: #fff; color: #000; }
   .showcase-frame, .edu-card, .learning-bar, .cmd-box, .os-card__media--diagram { background: #fff !important; color: #000 !important; border: 1px solid #ccc; }
+  .sprint-card, .sprints-note { break-inside: avoid; }
 }

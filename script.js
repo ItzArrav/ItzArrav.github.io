@@ -116,7 +116,7 @@
     });
 
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 900 && menuToggle.getAttribute('aria-expanded') === 'true') {
+      if (window.innerWidth > 960 && menuToggle.getAttribute('aria-expanded') === 'true') {
         setMenu(false);
       }
     });
@@ -129,7 +129,7 @@
   const nav = doc.querySelector('.site-nav');
   const navIndicator = doc.querySelector('.site-nav__indicator');
   const navLinks = Array.from(doc.querySelectorAll('[data-nav-link]'));
-  const tracked = ['about', 'expertise', 'experience', 'work', 'open-source', 'contact']
+  const tracked = ['services', 'about', 'expertise', 'experience', 'work', 'open-source', 'contact']
     .map((id) => ({ id, el: doc.getElementById(id) }))
     .filter((item) => item.el);
 
@@ -287,7 +287,41 @@
 
     if (prevBtn) prevBtn.addEventListener('click', () => showSlide(activeIdx - 1, false, 'prev'));
     if (nextBtn) nextBtn.addEventListener('click', () => showSlide(activeIdx + 1, false, 'next'));
+
+    doc.querySelectorAll('[data-open-slide]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const idx = parseInt(link.dataset.openSlide, 10);
+        if (!Number.isNaN(idx)) showSlide(idx, false);
+      });
+    });
   }
+
+  /* ------------------------------------------------------------ sprint CTA selection */
+  const contactEmail = doc.querySelector('[data-contact-email]');
+  const emailCard = doc.querySelector('[data-email-card]');
+  const sprintNote = doc.querySelector('[data-sprint-note]');
+  let sprintHighlightTimer = null;
+
+  doc.querySelectorAll('[data-sprint-cta]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const name = link.dataset.sprintCta;
+      if (!name) return;
+      if (contactEmail) {
+        contactEmail.setAttribute('href', 'mailto:arravpulkit@gmail.com?subject=' + encodeURIComponent('Sprint Inquiry: ' + name));
+      }
+      if (sprintNote) {
+        sprintNote.textContent = 'Selected: ' + name;
+        sprintNote.hidden = false;
+      }
+      if (emailCard) {
+        emailCard.classList.add('is-highlighted');
+        window.clearTimeout(sprintHighlightTimer);
+        sprintHighlightTimer = window.setTimeout(() => {
+          emailCard.classList.remove('is-highlighted');
+        }, 2600);
+      }
+    });
+  });
 
   /* ------------------------------------------------------------ Zentriq inner view switcher */
   const zTabs = Array.from(doc.querySelectorAll('[data-zentriq-tab]'));
