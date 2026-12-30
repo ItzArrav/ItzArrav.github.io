@@ -65,7 +65,7 @@
       { "@type": "CollegeOrUniversity", "name": "Amity Institute of Information Technology, Amity University Patna" }
     ],
     "sameAs": ["https://github.com/ItzArrav"],
-    "knowsAbout": ["AWS", "EC2", "S3", "IAM", "ECS", "Docker", "Docker Compose", "Kubernetes", "Terraform", "Jenkins", "GitHub Actions", "Python", "FastAPI", "LangChain", "LangGraph", "RAG", "Anthropic Claude API", "OpenRouter", "Prompt Engineering", "Structured LLM Outputs", "LLM Evaluation & Guardrails", "Playwright", "OpenPyXL", "TypeScript", "React", "Next.js", "Three.js", "Express", "Node.js", "PostgreSQL", "Prisma", "Redis", "PgBouncer", "pgvector", "SQLite", "Linux", "Ubuntu", "Windows", "Bash", "PowerShell", "Nginx", "Prometheus", "Grafana", "Loki", "AlertManager", "SolarWinds", "DNS", "Tailscale", "Rust", "egui", "whisper.cpp", "Vulkan", "MCP"]
+    "knowsAbout": ["AWS", "EC2", "S3", "IAM", "ECS", "Docker", "Docker Compose", "Kubernetes", "Terraform", "Jenkins", "GitHub Actions", "Python", "FastAPI", "LangChain", "LangGraph", "RAG", "Anthropic Claude API", "OpenRouter", "Gemini API", "Prompt Engineering", "Structured LLM Outputs", "LLM Evaluation & Guardrails", "Playwright", "OpenPyXL", "TypeScript", "React", "Next.js", "Three.js", "Express", "Node.js", "PostgreSQL", "Prisma", "Redis", "PgBouncer", "pgvector", "SQLite", "Linux", "Ubuntu", "Windows", "Bash", "PowerShell", "Nginx", "Prometheus", "Grafana", "Loki", "AlertManager", "SolarWinds", "DNS", "Tailscale", "Rust", "egui", "whisper.cpp", "Vulkan", "MCP"]
   }
   </script>
   <script>document.documentElement.classList.add('js');</script>
@@ -600,15 +600,15 @@
 
               <p class="work-slide__label">The problem</p>
               <p class="work-slide__text">
-                Independent restaurants juggle fragmented QR menus, counter POS, kitchen tickets, GST exports and delivery apps that take steep per-order commissions while offering weak staff access controls.
+                Independent restaurants juggle fragmented QR menus, counter POS, kitchen displays, inventory sheets, GST/Tally exports and high-commission apps — paying for separate add-ons while lacking offline reliability and staff access controls.
               </p>
 
               <p class="work-slide__label">What I built</p>
               <ul class="exp-bullets exp-bullets--compact">
-                <li><strong>Full-stack dining &amp; counter OS:</strong> Multi-surface Next.js 15 and React 19 platform spanning browser table QR menus, live order floor board, offline-capable counter POS with KOT printing, kitchen display (KDS), Tally XML exports and WhatsApp campaigns.</li>
-                <li><strong>Granular 6-role RBAC:</strong> Role presets and 13 per-module permissions (Manager, Cashier, Host, Waiter, Chef, Rider) enforced end to end across routes, Server Actions, APIs and UI controls with anti-privilege-escalation checks and Owner-only Settings/HQ locks.</li>
-                <li><strong>Direct UPI &amp; Razorpay billing:</strong> Commission-free UPI settlement alongside Razorpay checkout, split payments, loyalty points, audit logging and real-time order status sync.</li>
-                <li><strong>Zero-downtime 3-replica VPS stack:</strong> Containerized multi-replica Next.js deployment behind Nginx SSL termination with PostgreSQL 18, PgBouncer transaction pooling, authenticated Redis caching and Beszel monitoring.</li>
+                <li><strong>Full-stack Restaurant OS &amp; offline POS:</strong> Multi-surface Next.js 15 and React 19 platform spanning browser table QR menus, self-order tablet kiosk, walk-in waitlist, tiffin rosters, kitchen display (KDS), IndexedDB offline counter POS (hold/recall, barcode scan, 58/80mm ESC/POS print) and a Redis-synced live customer UPI QR screen.</li>
+                <li><strong>GST accounting, inventory &amp; controls:</strong> Commission-free direct UPI and Razorpay billing with B2B buyer-GSTIN invoices, balanced Tally Prime XML and GSTR-1/ERP exports, BOM stock with 14-day restock forecasts, supplier &amp; stock-count audits, multi-shift cash drawer Z-reports, Manager PIN anti-theft gates and 1-click full JSON backup.</li>
+                <li><strong>6-role RBAC, Gemini AI &amp; growth:</strong> 13 per-module permissions across 6 staff roles (enforced across routes, Server Actions, APIs and UI) with shift PINs, optional attendance &amp; geofencing, Gemini Flash menu scan, Hinglish voice ordering &amp; grounded sales Q&amp;A (with local fallbacks), plus free <code>wa.me</code> WhatsApp campaigns.</li>
+                <li><strong>Zero-downtime 3-replica VPS stack:</strong> Containerized multi-replica Next.js deployment behind Nginx SSL termination with PostgreSQL 18 (32 Prisma migrations), PgBouncer transaction pooling, authenticated Redis caching/sync, Beszel monitoring and 105 automated security, RBAC and QA tests.</li>
               </ul>
 
               <ul class="skill-pills skill-pills--dense">
@@ -619,6 +619,8 @@
                 <li class="pill-plain">PostgreSQL</li>
                 <li class="pill-plain">PgBouncer</li>
                 <li class="pill-plain">Redis</li>
+                <li class="pill-plain">IndexedDB</li>
+                <li class="pill-plain">Gemini API</li>
                 <li class="pill-plain">Docker</li>
                 <li class="pill-plain">Nginx</li>
                 <li class="pill-plain">Razorpay</li>
@@ -646,6 +648,7 @@
                   <div class="frame-tabs" role="tablist" aria-label="TapLink views">
                     <button class="frame-tab" type="button" role="tab" id="tl-tab-flow" aria-controls="tl-shot-flow" aria-selected="true" data-frame-tab="flow">Order flow</button>
                     <button class="frame-tab" type="button" role="tab" id="tl-tab-standee" aria-controls="tl-shot-standee" aria-selected="false" tabindex="-1" data-frame-tab="standee">Standee</button>
+                    <button class="frame-tab" type="button" role="tab" id="tl-tab-modules" aria-controls="tl-shot-modules" aria-selected="false" tabindex="-1" data-frame-tab="modules">OS suite</button>
                   </div>
                 </div>
                 <div class="showcase-frame__screen">
@@ -655,24 +658,27 @@
                   <figure class="frame-shot" role="tabpanel" id="tl-shot-standee" aria-labelledby="tl-tab-standee" data-frame-panel="standee" hidden>
                     <img src="assets/img/taplink-standee.webp" width="1440" height="950" alt="TapLink live landing page showing the Table 07 QR standee preview and browser-based guest ordering call to action." loading="lazy" decoding="async">
                   </figure>
+                  <figure class="frame-shot" role="tabpanel" id="tl-shot-modules" aria-labelledby="tl-tab-modules" data-frame-panel="modules" hidden>
+                    <img src="assets/img/taplink-modules.webp" width="1440" height="950" alt="TapLink Restaurant OS 12-module showcase covering table QR, self-order kiosk, offline counter POS, live customer UPI QR screen, Tally Prime XML, BOM inventory and Gemini AI tools." loading="lazy" decoding="async">
+                  </figure>
                 </div>
                 <div class="showcase-frame__foot mono">
-                  <span>3× app · pgbouncer · redis</span>
+                  <span>3× app · pg18 · pgbouncer · redis</span>
                   <span class="frame-live">live · private repo</span>
                 </div>
               </div>
 
-              <div class="pipeline" role="img" aria-label="TapLink service pipeline: QR scan, order, kitchen, POS, direct UPI, Tally.">
+              <div class="pipeline" role="img" aria-label="TapLink service pipeline: QR and kiosk, order, KDS, POS, direct UPI, Tally.">
                 <div class="pipeline__head mono">
                   <span>Table to tally, end to end</span>
-                  <span>0% commission · 6-role RBAC</span>
+                  <span>0% commission · 12 modules · 6-role RBAC</span>
                 </div>
                 <div class="pipeline__track" aria-hidden="true">
                   <span class="pipeline__line"></span>
                   <span class="pipeline__pulse"><i></i></span>
-                  <span class="pipeline__step"><i></i><b>01</b><span>QR Scan</span></span>
+                  <span class="pipeline__step"><i></i><b>01</b><span>QR / Kiosk</span></span>
                   <span class="pipeline__step"><i></i><b>02</b><span>Order</span></span>
-                  <span class="pipeline__step"><i></i><b>03</b><span>Kitchen</span></span>
+                  <span class="pipeline__step"><i></i><b>03</b><span>KDS</span></span>
                   <span class="pipeline__step"><i></i><b>04</b><span>POS</span></span>
                   <span class="pipeline__step"><i></i><b>05</b><span>Direct UPI</span></span>
                   <span class="pipeline__step"><i></i><b>06</b><span>Tally</span></span>
