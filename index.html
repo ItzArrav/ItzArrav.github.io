@@ -34,7 +34,7 @@
     <style>
       .menu-toggle, .mobile-menu, .copy-btn, .carousel-tabs, .carousel-controls, .frame-tabs { display: none !important; }
       .work-slide[hidden] { display: grid !important; margin-top: 48px; padding-top: 48px; border-top: 1px solid rgba(20, 21, 15, 0.14); }
-      .zentriq-shot[hidden] { display: block !important; margin-top: 12px; }
+      .zentriq-shot[hidden], .frame-shot[hidden] { display: block !important; margin-top: 12px; }
       @media (max-width: 960px) {
         .site-header__cta { display: none; }
         .site-nav { display: flex; gap: 12px; margin-inline: auto 0; }
@@ -65,7 +65,7 @@
       { "@type": "CollegeOrUniversity", "name": "Amity Institute of Information Technology, Amity University Patna" }
     ],
     "sameAs": ["https://github.com/ItzArrav"],
-    "knowsAbout": ["AWS", "EC2", "S3", "IAM", "ECS", "Docker", "Docker Compose", "Kubernetes", "Terraform", "Jenkins", "GitHub Actions", "Python", "FastAPI", "LangChain", "LangGraph", "RAG", "Anthropic Claude API", "OpenRouter", "Prompt Engineering", "Structured LLM Outputs", "LLM Evaluation & Guardrails", "Playwright", "OpenPyXL", "TypeScript", "React", "Next.js", "Three.js", "Express", "Node.js", "PostgreSQL", "pgvector", "SQLite", "Linux", "Ubuntu", "Windows", "Bash", "PowerShell", "Nginx", "Prometheus", "Grafana", "Loki", "AlertManager", "SolarWinds", "DNS", "Tailscale", "Rust", "egui", "whisper.cpp", "Vulkan", "MCP"]
+    "knowsAbout": ["AWS", "EC2", "S3", "IAM", "ECS", "Docker", "Docker Compose", "Kubernetes", "Terraform", "Jenkins", "GitHub Actions", "Python", "FastAPI", "LangChain", "LangGraph", "RAG", "Anthropic Claude API", "OpenRouter", "Prompt Engineering", "Structured LLM Outputs", "LLM Evaluation & Guardrails", "Playwright", "OpenPyXL", "TypeScript", "React", "Next.js", "Three.js", "Express", "Node.js", "PostgreSQL", "Prisma", "Redis", "PgBouncer", "pgvector", "SQLite", "Linux", "Ubuntu", "Windows", "Bash", "PowerShell", "Nginx", "Prometheus", "Grafana", "Loki", "AlertManager", "SolarWinds", "DNS", "Tailscale", "Rust", "egui", "whisper.cpp", "Vulkan", "MCP"]
   }
   </script>
   <script>document.documentElement.classList.add('js');</script>
@@ -155,6 +155,11 @@
             <svg class="icon-arrow icon-arrow--up" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
             <span class="sr-only">(opens in new tab)</span>
           </a>
+          <a class="btn btn--ghost" href="https://menu.taplink.in.net/" target="_blank" rel="noopener">
+            Live TapLink
+            <svg class="icon-arrow icon-arrow--up" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
+            <span class="sr-only">(opens in new tab)</span>
+          </a>
           <a class="btn btn--ghost" href="https://zentriq.duckdns.org/" target="_blank" rel="noopener">
             Live Zentriq
             <svg class="icon-arrow icon-arrow--up" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
@@ -169,8 +174,8 @@
       <div class="divider" aria-hidden="true" data-divider></div>
       <div class="wrap metrics-grid" data-reveal>
         <div class="metric">
-          <span class="metric__val" data-count-to="6" data-count-pad="2">06</span>
-          <p class="metric__label">Production &amp; open-source builds across AI QA, DevOps agents, RAG and Rust</p>
+          <span class="metric__val" data-count-to="7" data-count-pad="2">07</span>
+          <p class="metric__label">Production &amp; open-source builds across Restaurant SaaS, AI QA, DevOps agents and Rust</p>
         </div>
         <div class="metric">
           <span class="metric__val" data-count-to="11">11</span>
@@ -212,7 +217,7 @@
               <li>Evaluation suite, per-call token and cost tracking, Docker setup and live cloud deployment.</li>
             </ul>
             <div class="sprint-card__foot">
-              <p class="sprint-card__proof">Proof: <a href="#work" data-open-slide="2">Portfolio Studio</a> &amp; <a href="#open-source">CV Agent</a></p>
+              <p class="sprint-card__proof">Proof: <a href="#work" data-open-slide="3">Portfolio Studio</a> &amp; <a href="#open-source">CV Agent</a></p>
               <a class="btn btn--secondary sprint-card__cta" href="#contact" data-sprint-cta="AI / RAG MVP Sprint">
                 Scope this sprint
                 <svg class="icon-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg>
@@ -234,7 +239,7 @@
               <li>Failure screenshots, step-level latency telemetry and formatted Excel audit reports.</li>
             </ul>
             <div class="sprint-card__foot">
-              <p class="sprint-card__proof">Proof: <a href="https://zentriq.duckdns.org/" target="_blank" rel="noopener">Live Zentriq<span class="sr-only"> (opens in new tab)</span></a> &amp; <a href="#work" data-open-slide="0">Case study</a></p>
+              <p class="sprint-card__proof">Proof: <a href="https://zentriq.duckdns.org/" target="_blank" rel="noopener">Live Zentriq<span class="sr-only"> (opens in new tab)</span></a> &amp; <a href="#work" data-open-slide="1">Case study</a></p>
               <a class="btn btn--secondary sprint-card__cta" href="#contact" data-sprint-cta="Automated QA & CI Gate">
                 Scope this sprint
                 <svg class="icon-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg>
@@ -256,7 +261,7 @@
               <li>Prometheus, Grafana, AlertManager and Loki observability for uptime, logs and incident alerts.</li>
             </ul>
             <div class="sprint-card__foot">
-              <p class="sprint-card__proof">Proof: <a href="#work" data-open-slide="1">Ashh-D observability stack</a> &amp; <a href="#experience">DataFlask</a></p>
+              <p class="sprint-card__proof">Proof: <a href="#work" data-open-slide="0">TapLink</a> &amp; <a href="#work" data-open-slide="2">Ashh-D observability stack</a></p>
               <a class="btn btn--secondary sprint-card__cta" href="#contact" data-sprint-cta="Production Launch & Monitoring">
                 Scope this sprint
                 <svg class="icon-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg>
@@ -404,6 +409,8 @@
               <li><img src="assets/icons/express.svg" alt="" width="15" height="15" loading="lazy">Express</li>
               <li><img src="assets/icons/nodejs.svg" alt="" width="15" height="15" loading="lazy">Node.js</li>
               <li><img src="assets/icons/postgres.svg" alt="" width="15" height="15" loading="lazy">PostgreSQL</li>
+              <li class="pill-plain">Prisma</li>
+              <li class="pill-plain">Redis</li>
               <li class="pill-plain">pgvector</li>
               <li><img src="assets/icons/sqlite.svg" alt="" width="15" height="15" loading="lazy">SQLite</li>
               <li class="pill-plain">REST APIs</li>
@@ -565,25 +572,117 @@
           <header class="sec-head sec-head--compact" data-reveal>
             <p class="sec-eyebrow mono">05 / SELECTED WORK</p>
             <h2 id="work-title">Selected Work</h2>
-            <p class="sec-sub">Cloud and generative AI systems built and deployed end to end.</p>
+            <p class="sec-sub">Full-stack SaaS, cloud and generative AI systems built and deployed end to end.</p>
           </header>
 
           <div class="carousel-tabs" role="tablist" aria-label="Featured projects" data-reveal>
             <button class="carousel-tab" type="button" role="tab" id="slide-tab-0" aria-controls="slide-panel-0" aria-selected="true" data-slide-tab="0">
-              <span class="mono">01</span> Zentriq
+              <span class="mono">01</span> TapLink
             </button>
             <button class="carousel-tab" type="button" role="tab" id="slide-tab-1" aria-controls="slide-panel-1" aria-selected="false" tabindex="-1" data-slide-tab="1">
-              <span class="mono">02</span> Ashh-D
+              <span class="mono">02</span> Zentriq
             </button>
             <button class="carousel-tab" type="button" role="tab" id="slide-tab-2" aria-controls="slide-panel-2" aria-selected="false" tabindex="-1" data-slide-tab="2">
-              <span class="mono">03</span> Portfolio Studio
+              <span class="mono">03</span> Ashh-D
+            </button>
+            <button class="carousel-tab" type="button" role="tab" id="slide-tab-3" aria-controls="slide-panel-3" aria-selected="false" tabindex="-1" data-slide-tab="3">
+              <span class="mono">04</span> Portfolio Studio
             </button>
           </div>
         </div>
 
         <div class="carousel-stage">
-          <!-- Slide 0: Zentriq -->
+          <!-- Slide 0: TapLink -->
           <div class="work-slide" role="tabpanel" id="slide-panel-0" aria-labelledby="slide-tab-0" data-slide-panel="0">
+            <div class="work-slide__copy">
+              <p class="work-slide__kicker mono">RESTAURANT OS &amp; QR SAAS · NEXT.JS 15 + POSTGRES + REDIS</p>
+              <h3>TapLink</h3>
+
+              <p class="work-slide__label">The problem</p>
+              <p class="work-slide__text">
+                Independent restaurants juggle fragmented QR menus, counter POS, kitchen tickets, GST exports and delivery apps that take steep per-order commissions while offering weak staff access controls.
+              </p>
+
+              <p class="work-slide__label">What I built</p>
+              <ul class="exp-bullets exp-bullets--compact">
+                <li><strong>Full-stack dining &amp; counter OS:</strong> Multi-surface Next.js 15 and React 19 platform spanning browser table QR menus, live order floor board, offline-capable counter POS with KOT printing, kitchen display (KDS), Tally XML exports and WhatsApp campaigns.</li>
+                <li><strong>Granular 6-role RBAC:</strong> Role presets and 13 per-module permissions (Manager, Cashier, Host, Waiter, Chef, Rider) enforced end to end across routes, Server Actions, APIs and UI controls with anti-privilege-escalation checks and Owner-only Settings/HQ locks.</li>
+                <li><strong>Direct UPI &amp; Razorpay billing:</strong> Commission-free UPI settlement alongside Razorpay checkout, split payments, loyalty points, audit logging and real-time order status sync.</li>
+                <li><strong>Zero-downtime 3-replica VPS stack:</strong> Containerized multi-replica Next.js deployment behind Nginx SSL termination with PostgreSQL 18, PgBouncer transaction pooling, authenticated Redis caching and Beszel monitoring.</li>
+              </ul>
+
+              <ul class="skill-pills skill-pills--dense">
+                <li class="pill-plain">Next.js 15</li>
+                <li class="pill-plain">React 19</li>
+                <li class="pill-plain">TypeScript</li>
+                <li class="pill-plain">Prisma</li>
+                <li class="pill-plain">PostgreSQL</li>
+                <li class="pill-plain">PgBouncer</li>
+                <li class="pill-plain">Redis</li>
+                <li class="pill-plain">Docker</li>
+                <li class="pill-plain">Nginx</li>
+                <li class="pill-plain">Razorpay</li>
+              </ul>
+
+              <div class="work-slide__links">
+                <a class="btn btn--primary" href="https://menu.taplink.in.net/" target="_blank" rel="noopener">
+                  Live product
+                  <svg class="icon-arrow icon-arrow--up" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
+                  <span class="sr-only">(opens in new tab)</span>
+                </a>
+                <a class="btn btn--secondary" href="#contact">
+                  Request walkthrough
+                  <svg class="icon-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg>
+                </a>
+                <span class="private-note mono">Private repository</span>
+              </div>
+            </div>
+
+            <div class="work-slide__media">
+              <div class="showcase-frame" data-tilt data-frame-switcher>
+                <div class="showcase-frame__bar">
+                  <span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="frame-url mono">menu.taplink.in.net</span>
+                  <div class="frame-tabs" role="tablist" aria-label="TapLink views">
+                    <button class="frame-tab" type="button" role="tab" id="tl-tab-flow" aria-controls="tl-shot-flow" aria-selected="true" data-frame-tab="flow">Order flow</button>
+                    <button class="frame-tab" type="button" role="tab" id="tl-tab-standee" aria-controls="tl-shot-standee" aria-selected="false" tabindex="-1" data-frame-tab="standee">Standee</button>
+                  </div>
+                </div>
+                <div class="showcase-frame__screen">
+                  <figure class="frame-shot" role="tabpanel" id="tl-shot-flow" aria-labelledby="tl-tab-flow" data-frame-panel="flow">
+                    <img src="assets/img/taplink-flow.webp" width="1440" height="950" alt="TapLink live landing page showing the interactive four-step order flow from table QR and kiosk to kitchen display, counter POS with direct UPI, and Tally exports." decoding="async">
+                  </figure>
+                  <figure class="frame-shot" role="tabpanel" id="tl-shot-standee" aria-labelledby="tl-tab-standee" data-frame-panel="standee" hidden>
+                    <img src="assets/img/taplink-standee.webp" width="1440" height="950" alt="TapLink live landing page showing the Table 07 QR standee preview and browser-based guest ordering call to action." loading="lazy" decoding="async">
+                  </figure>
+                </div>
+                <div class="showcase-frame__foot mono">
+                  <span>3× app · pgbouncer · redis</span>
+                  <span class="frame-live">live · private repo</span>
+                </div>
+              </div>
+
+              <div class="pipeline" role="img" aria-label="TapLink service pipeline: QR scan, order, kitchen, POS, direct UPI, Tally.">
+                <div class="pipeline__head mono">
+                  <span>Table to tally, end to end</span>
+                  <span>0% commission · 6-role RBAC</span>
+                </div>
+                <div class="pipeline__track" aria-hidden="true">
+                  <span class="pipeline__line"></span>
+                  <span class="pipeline__pulse"><i></i></span>
+                  <span class="pipeline__step"><i></i><b>01</b><span>QR Scan</span></span>
+                  <span class="pipeline__step"><i></i><b>02</b><span>Order</span></span>
+                  <span class="pipeline__step"><i></i><b>03</b><span>Kitchen</span></span>
+                  <span class="pipeline__step"><i></i><b>04</b><span>POS</span></span>
+                  <span class="pipeline__step"><i></i><b>05</b><span>Direct UPI</span></span>
+                  <span class="pipeline__step"><i></i><b>06</b><span>Tally</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 1: Zentriq -->
+          <div class="work-slide" role="tabpanel" id="slide-panel-1" aria-labelledby="slide-tab-1" data-slide-panel="1" hidden>
             <div class="work-slide__copy">
               <p class="work-slide__kicker mono">AI QA ENGINE · AWS EC2 + PLAYWRIGHT</p>
               <h3>Zentriq</h3>
@@ -628,20 +727,20 @@
             </div>
 
             <div class="work-slide__media">
-              <div class="showcase-frame" data-tilt>
+              <div class="showcase-frame" data-tilt data-frame-switcher>
                 <div class="showcase-frame__bar">
                   <span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                   <span class="frame-url mono">zentriq.duckdns.org</span>
                   <div class="frame-tabs" role="tablist" aria-label="Zentriq views">
-                    <button class="frame-tab" type="button" role="tab" id="z-tab-console" aria-controls="z-shot-console" aria-selected="true" data-zentriq-tab="console">Console</button>
-                    <button class="frame-tab" type="button" role="tab" id="z-tab-run" aria-controls="z-shot-run" aria-selected="false" tabindex="-1" data-zentriq-tab="run">Run history</button>
+                    <button class="frame-tab" type="button" role="tab" id="z-tab-console" aria-controls="z-shot-console" aria-selected="true" data-frame-tab="console">Console</button>
+                    <button class="frame-tab" type="button" role="tab" id="z-tab-run" aria-controls="z-shot-run" aria-selected="false" tabindex="-1" data-frame-tab="run">Run history</button>
                   </div>
                 </div>
                 <div class="showcase-frame__screen">
-                  <figure class="zentriq-shot" role="tabpanel" id="z-shot-console" aria-labelledby="z-tab-console" data-zentriq-panel="console">
+                  <figure class="zentriq-shot" role="tabpanel" id="z-shot-console" aria-labelledby="z-tab-console" data-frame-panel="console">
                     <img src="assets/img/zentriq-console.webp" width="1440" height="950" alt="Zentriq console overview showing audit input, usage plan metrics, suggested audits, connected tools and recent runs." decoding="async">
                   </figure>
-                  <figure class="zentriq-shot" role="tabpanel" id="z-shot-run" aria-labelledby="z-tab-run" data-zentriq-panel="run" hidden>
+                  <figure class="zentriq-shot" role="tabpanel" id="z-shot-run" aria-labelledby="z-tab-run" data-frame-panel="run" hidden>
                     <img src="assets/img/zentriq-run.webp" width="1440" height="1000" alt="Zentriq run history screen showing a live audit, test matrix, pass/fail counts and locator inspector." decoding="async">
                   </figure>
                 </div>
@@ -670,8 +769,8 @@
             </div>
           </div>
 
-          <!-- Slide 1: Ashh-D -->
-          <div class="work-slide" role="tabpanel" id="slide-panel-1" aria-labelledby="slide-tab-1" data-slide-panel="1" hidden>
+          <!-- Slide 2: Ashh-D -->
+          <div class="work-slide" role="tabpanel" id="slide-panel-2" aria-labelledby="slide-tab-2" data-slide-panel="2" hidden>
             <div class="work-slide__copy">
               <p class="work-slide__kicker mono">AUTONOMOUS DEVOPS AI · CLAUDE OPUS</p>
               <h3>Ashh-D</h3>
@@ -754,8 +853,8 @@
             </div>
           </div>
 
-          <!-- Slide 2: Portfolio Studio -->
-          <div class="work-slide" role="tabpanel" id="slide-panel-2" aria-labelledby="slide-tab-2" data-slide-panel="2" hidden>
+          <!-- Slide 3: Portfolio Studio -->
+          <div class="work-slide" role="tabpanel" id="slide-panel-3" aria-labelledby="slide-tab-3" data-slide-panel="3" hidden>
             <div class="work-slide__copy">
               <p class="work-slide__kicker mono">RAG &amp; 3D WEB · AWS EC2 + NGINX</p>
               <h3>Portfolio Studio</h3>
@@ -848,15 +947,16 @@
               <svg class="icon-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8h-10M7.5 4l-4 4 4 4"/></svg>
             </button>
             <div class="carousel-dots" role="group" aria-label="Slide indicators">
-              <button class="carousel-dot is-active" type="button" data-slide-dot="0" aria-label="Show Zentriq" aria-pressed="true"></button>
-              <button class="carousel-dot" type="button" data-slide-dot="1" aria-label="Show Ashh-D" aria-pressed="false"></button>
-              <button class="carousel-dot" type="button" data-slide-dot="2" aria-label="Show Portfolio Studio" aria-pressed="false"></button>
+              <button class="carousel-dot is-active" type="button" data-slide-dot="0" aria-label="Show TapLink" aria-pressed="true"></button>
+              <button class="carousel-dot" type="button" data-slide-dot="1" aria-label="Show Zentriq" aria-pressed="false"></button>
+              <button class="carousel-dot" type="button" data-slide-dot="2" aria-label="Show Ashh-D" aria-pressed="false"></button>
+              <button class="carousel-dot" type="button" data-slide-dot="3" aria-label="Show Portfolio Studio" aria-pressed="false"></button>
             </div>
             <button class="carousel-arrow" type="button" data-carousel-next aria-label="Next project">
               <svg class="icon-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg>
             </button>
           </div>
-          <span class="carousel-count mono" data-carousel-count aria-live="polite">01 / 03</span>
+          <span class="carousel-count mono" data-carousel-count aria-live="polite">01 / 04</span>
         </div>
       </div>
     </section>

@@ -323,32 +323,34 @@
     });
   });
 
-  /* ------------------------------------------------------------ Zentriq inner view switcher */
-  const zTabs = Array.from(doc.querySelectorAll('[data-zentriq-tab]'));
-  const zPanels = Array.from(doc.querySelectorAll('[data-zentriq-panel]'));
-  if (zTabs.length && zPanels.length) {
-    const selectZ = (name, focusTab) => {
-      zTabs.forEach((tab) => {
-        const sel = tab.dataset.zentriqTab === name;
+  /* ------------------------------------------------------------ inner frame view switchers */
+  doc.querySelectorAll('[data-frame-switcher]').forEach((switcher) => {
+    const fTabs = Array.from(switcher.querySelectorAll('[data-frame-tab]'));
+    const fPanels = Array.from(switcher.querySelectorAll('[data-frame-panel]'));
+    if (!fTabs.length || !fPanels.length) return;
+
+    const selectFrame = (name, focusTab) => {
+      fTabs.forEach((tab) => {
+        const sel = tab.dataset.frameTab === name;
         tab.setAttribute('aria-selected', String(sel));
         tab.tabIndex = sel ? 0 : -1;
         if (sel && focusTab) tab.focus();
       });
-      zPanels.forEach((panel) => {
-        panel.hidden = panel.dataset.zentriqPanel !== name;
+      fPanels.forEach((panel) => {
+        panel.hidden = panel.dataset.framePanel !== name;
       });
     };
 
-    zTabs.forEach((tab, i) => {
-      tab.addEventListener('click', () => selectZ(tab.dataset.zentriqTab, false));
+    fTabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => selectFrame(tab.dataset.frameTab, false));
       tab.addEventListener('keydown', (event) => {
         if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
         event.preventDefault();
-        const next = (i + (event.key === 'ArrowRight' ? 1 : -1) + zTabs.length) % zTabs.length;
-        selectZ(zTabs[next].dataset.zentriqTab, true);
+        const next = (i + (event.key === 'ArrowRight' ? 1 : -1) + fTabs.length) % fTabs.length;
+        selectFrame(fTabs[next].dataset.frameTab, true);
       });
     });
-  }
+  });
 
   /* ------------------------------------------------------------ unified copy handler */
   const copyButtons = Array.from(doc.querySelectorAll('[data-copy]'));
